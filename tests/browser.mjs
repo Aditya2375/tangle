@@ -32,6 +32,10 @@ try {
   ok((await page.$$eval("#cols .col", (c) => c.length)) === 3, "three selector columns render");
   ok((await page.$$eval("#cols .col li", (c) => c.length)) === 18, "each column lists six passages");
 
+  // regression: null children once rendered as the literal text "null" in the meta chips
+  const metaText = await page.$eval("#q-meta", (e) => e.textContent);
+  ok(!/null|undefined/.test(metaText) && metaText.includes("gold passages"), "a question without a bridge shows no stray null in its meta line: " + metaText);
+
   // deep link to a multi-hop question: gold badges mark the evidence in BM25 column
   const d = await browser.newPage();
   const derr = []; d.on("pageerror", (e) => derr.push(String(e)));

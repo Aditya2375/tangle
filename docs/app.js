@@ -23,7 +23,7 @@ function h(tag, attrs = {}, ...kids) {
   return el;
 }
 function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
-function into(sel, ...kids) { const el = $(sel); clear(el); el.append(...kids.flat(9)); return el; }
+function into(sel, ...kids) { const el = $(sel); clear(el); el.append(...kids.flat(9).filter((k) => k !== null && k !== undefined)); return el; }
 
 // ---------- Ask ----------
 const state = { set: "dev", q: DATA.dev.questions[0].id, text: "" };
