@@ -1,0 +1,16 @@
+{
+  "name": "tangle",
+  "version": "1.0.0",
+  "description": "A rule-based GraphRAG-style retrieval pipeline with no language model: entity graph, Louvain communities, three passage selectors scored against gold. Zero runtime dependencies, runs in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "make test",
+    "test:browser": "node tests/browser.mjs",
+    "serve": "python3 -m http.server 8000 --directory docs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

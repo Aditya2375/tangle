@@ -1,0 +1,365 @@
+{
+ "meta": {
+  "title": "The Harrow Fen Chronicle",
+  "note": "34 short invented news items about a fictional valley town. Hand-authored; theme and gold entities are annotations for evaluation only."
+ },
+ "themes": {
+  "water": "Millrace Culvert flood",
+  "bridge": "Saltgate Bridge repair",
+  "school": "School merger",
+  "festival": "Lantern Festival",
+  "misc": "Unrelated local items"
+ },
+ "passages": [
+  {
+   "id": "g01",
+   "theme": "water",
+   "text": "Heavy rain in March sent the Millrace Culvert over its banks, flooding the lower streets of Harrow Fen. Wen Aldous, clerk of the Water Board, logged forty complaints in one week.",
+   "entities": [
+    "Millrace Culvert",
+    "Harrow Fen",
+    "Wen Aldous",
+    "Water Board"
+   ]
+  },
+  {
+   "id": "g02",
+   "theme": "water",
+   "text": "Mara Venn asked Harrow Council to fund a new pump at the Millrace Culvert. She argued that the Water Board had ignored warnings from residents for two winters.",
+   "entities": [
+    "Mara Venn",
+    "Harrow Council",
+    "Millrace Culvert",
+    "Water Board"
+   ]
+  },
+  {
+   "id": "g03",
+   "theme": "water",
+   "text": "Tobias Okafor reported that river water reached the floor of the Grain Board warehouse. He said the Grain Board would claim costs from the Water Board if the culvert was not cleared.",
+   "entities": [
+    "Tobias Okafor",
+    "Grain Board",
+    "Water Board"
+   ]
+  },
+  {
+   "id": "g04",
+   "theme": "water",
+   "text": "Dov Castellan, an engineer hired by the Water Board, surveyed the Millrace Culvert and found the grating blocked with silt. He recommended widening the channel before autumn.",
+   "entities": [
+    "Dov Castellan",
+    "Water Board",
+    "Millrace Culvert"
+   ]
+  },
+  {
+   "id": "g05",
+   "theme": "water",
+   "text": "The Fen Courier published a letter from Priya Raman's readers blaming the Water Board for the March flood. Priya Raman asked Wen Aldous for the maintenance records.",
+   "entities": [
+    "Fen Courier",
+    "Priya Raman",
+    "Water Board",
+    "Wen Aldous"
+   ]
+  },
+  {
+   "id": "g06",
+   "theme": "water",
+   "text": "Wen Aldous released the records: the Millrace Culvert had not been dredged since the previous mayor left office. The Water Board promised an inspection in April.",
+   "entities": [
+    "Wen Aldous",
+    "Millrace Culvert",
+    "Water Board"
+   ]
+  },
+  {
+   "id": "g07",
+   "theme": "water",
+   "text": "Mara Venn and Dov Castellan walked the Millrace Culvert together with residents. Venn said the widening should be paid from the council reserve, not from water rates.",
+   "entities": [
+    "Mara Venn",
+    "Dov Castellan",
+    "Millrace Culvert"
+   ]
+  },
+  {
+   "id": "g08",
+   "theme": "water",
+   "text": "Harrow Council voted to approve the culvert widening after Castellan presented his plan. The Water Board agreed to share the cost with the council.",
+   "entities": [
+    "Harrow Council",
+    "Dov Castellan",
+    "Water Board"
+   ]
+  },
+  {
+   "id": "g09",
+   "theme": "bridge",
+   "text": "Saltgate Bridge closed to heavy vehicles after an inspection found cracked supports. Dov Castellan signed the report for Harrow Council.",
+   "entities": [
+    "Saltgate Bridge",
+    "Dov Castellan",
+    "Harrow Council"
+   ]
+  },
+  {
+   "id": "g10",
+   "theme": "bridge",
+   "text": "Lucan Hale of Hale & Sons offered to repair Saltgate Bridge within ten weeks. His firm had rebuilt the Eastwick footbridge two years earlier.",
+   "entities": [
+    "Lucan Hale",
+    "Hale & Sons",
+    "Saltgate Bridge",
+    "Eastwick"
+   ]
+  },
+  {
+   "id": "g11",
+   "theme": "bridge",
+   "text": "Priya Raman wrote in the Fen Courier that Harrow Council had not asked for a second quote on Saltgate Bridge. Council members replied that Hale & Sons was the only firm in the valley with the right crane.",
+   "entities": [
+    "Priya Raman",
+    "Fen Courier",
+    "Harrow Council",
+    "Saltgate Bridge",
+    "Hale & Sons"
+   ]
+  },
+  {
+   "id": "g12",
+   "theme": "bridge",
+   "text": "Mara Venn questioned the bridge contract, saying Lucan Hale's price was higher than the engineer's estimate. Dov Castellan answered that the estimate left out night work.",
+   "entities": [
+    "Mara Venn",
+    "Lucan Hale",
+    "Dov Castellan"
+   ]
+  },
+  {
+   "id": "g13",
+   "theme": "bridge",
+   "text": "Hale & Sons delivered steel beams to Saltgate Bridge by barge from Northfold. The bridge stayed shut while the crew replaced the cracked supports.",
+   "entities": [
+    "Hale & Sons",
+    "Saltgate Bridge",
+    "Northfold"
+   ]
+  },
+  {
+   "id": "g14",
+   "theme": "bridge",
+   "text": "Farmers complained that the closure of Saltgate Bridge forced grain trucks onto the long road through Eastwick. Tobias Okafor said the Grain Board lost two market days.",
+   "entities": [
+    "Saltgate Bridge",
+    "Eastwick",
+    "Tobias Okafor",
+    "Grain Board"
+   ]
+  },
+  {
+   "id": "g15",
+   "theme": "bridge",
+   "text": "Dov Castellan inspected the repaired supports and cleared Saltgate Bridge for heavy traffic. Hale shook hands with the council chair on the bridge deck.",
+   "entities": [
+    "Dov Castellan",
+    "Saltgate Bridge",
+    "Lucan Hale"
+   ]
+  },
+  {
+   "id": "g16",
+   "theme": "bridge",
+   "text": "The final cost of the Saltgate Bridge repair came to eleven percent above the first quote. Harrow Council accepted the bill from Hale & Sons.",
+   "entities": [
+    "Saltgate Bridge",
+    "Harrow Council",
+    "Hale & Sons"
+   ]
+  },
+  {
+   "id": "g17",
+   "theme": "school",
+   "text": "Harrow Council proposed merging Fenmoor School with the school in Northfold to save money. Ines Calloway, head teacher at Fenmoor School, said the plan would double travel time for children.",
+   "entities": [
+    "Harrow Council",
+    "Fenmoor School",
+    "Northfold",
+    "Ines Calloway"
+   ]
+  },
+  {
+   "id": "g18",
+   "theme": "school",
+   "text": "Parents in Eastwick filled the council hall to oppose the School Merger. Ines Calloway handed Mara Venn a petition with six hundred names.",
+   "entities": [
+    "Eastwick",
+    "School Merger",
+    "Ines Calloway",
+    "Mara Venn"
+   ]
+  },
+  {
+   "id": "g19",
+   "theme": "school",
+   "text": "Mara Venn said she would vote against the School Merger unless the council published its savings figures. The council clerk promised the figures within a fortnight.",
+   "entities": [
+    "Mara Venn",
+    "School Merger"
+   ]
+  },
+  {
+   "id": "g20",
+   "theme": "school",
+   "text": "Priya Raman reported in the Fen Courier that the promised savings from the School Merger were smaller than the cost of a new bus route. The council had not counted the bus.",
+   "entities": [
+    "Priya Raman",
+    "Fen Courier",
+    "School Merger"
+   ]
+  },
+  {
+   "id": "g21",
+   "theme": "school",
+   "text": "The Northfold school board said it would welcome pupils from Fenmoor School but could not take more than ninety. Ines Calloway said Fenmoor School had one hundred and forty.",
+   "entities": [
+    "Northfold",
+    "Fenmoor School",
+    "Ines Calloway"
+   ]
+  },
+  {
+   "id": "g22",
+   "theme": "school",
+   "text": "Tobias Okafor offered the Grain Board warehouse as temporary classrooms if the School Merger went ahead. Ines Calloway thanked him but called the offer a stopgap.",
+   "entities": [
+    "Tobias Okafor",
+    "Grain Board",
+    "School Merger",
+    "Ines Calloway"
+   ]
+  },
+  {
+   "id": "g23",
+   "theme": "school",
+   "text": "Harrow Council delayed the School Merger vote until after the Lantern Festival. Mara Venn welcomed the delay and said families needed time to read the figures.",
+   "entities": [
+    "Harrow Council",
+    "School Merger",
+    "Lantern Festival",
+    "Mara Venn"
+   ]
+  },
+  {
+   "id": "g24",
+   "theme": "school",
+   "text": "After the delay, Fenmoor School pupils performed at the Lantern Festival. Ines Calloway said the school would keep fighting the merger.",
+   "entities": [
+    "Fenmoor School",
+    "Lantern Festival",
+    "Ines Calloway"
+   ]
+  },
+  {
+   "id": "g25",
+   "theme": "festival",
+   "text": "Odette Marsh began planning the Lantern Festival for October. The Lantern Society wanted the procession to cross Saltgate Bridge at dusk.",
+   "entities": [
+    "Odette Marsh",
+    "Lantern Festival",
+    "Lantern Society",
+    "Saltgate Bridge"
+   ]
+  },
+  {
+   "id": "g26",
+   "theme": "festival",
+   "text": "The Grain Board agreed to sponsor the Lantern Festival with fifty barrels of lamp oil. Tobias Okafor said the board wanted its name on the first lantern.",
+   "entities": [
+    "Grain Board",
+    "Lantern Festival",
+    "Tobias Okafor"
+   ]
+  },
+  {
+   "id": "g27",
+   "theme": "festival",
+   "text": "Because of the bridge repair, Odette Marsh feared the procession would have to be moved. Dov Castellan said Saltgate Bridge could carry walkers by September.",
+   "entities": [
+    "Odette Marsh",
+    "Dov Castellan",
+    "Saltgate Bridge"
+   ]
+  },
+  {
+   "id": "g28",
+   "theme": "festival",
+   "text": "The Fen Courier named Odette Marsh organiser of the year. Priya Raman wrote that the Lantern Society had trebled its volunteers.",
+   "entities": [
+    "Fen Courier",
+    "Odette Marsh",
+    "Priya Raman",
+    "Lantern Society"
+   ]
+  },
+  {
+   "id": "g29",
+   "theme": "festival",
+   "text": "The Lantern Society asked Harrow Council for a small grant. Mara Venn supported it, and Lucan Hale offered to donate scaffolding for the stage.",
+   "entities": [
+    "Lantern Society",
+    "Harrow Council",
+    "Mara Venn",
+    "Lucan Hale"
+   ]
+  },
+  {
+   "id": "g30",
+   "theme": "festival",
+   "text": "The Lantern Festival crossed Saltgate Bridge at dusk with two thousand lanterns. Odette Marsh thanked Hale & Sons, the Grain Board and Harrow Council.",
+   "entities": [
+    "Lantern Festival",
+    "Saltgate Bridge",
+    "Odette Marsh",
+    "Hale & Sons",
+    "Grain Board",
+    "Harrow Council"
+   ]
+  },
+  {
+   "id": "g31",
+   "theme": "misc",
+   "text": "A cold wind from Northfold kept the market quiet on Tuesday. Stallholders in Harrow Fen sold mostly hot soup.",
+   "entities": [
+    "Northfold",
+    "Harrow Fen"
+   ]
+  },
+  {
+   "id": "g32",
+   "theme": "misc",
+   "text": "The ferry between Eastwick and Harrow Fen ran an extra service on Saturday. Passengers praised the new timetable.",
+   "entities": [
+    "Eastwick",
+    "Harrow Fen"
+   ]
+  },
+  {
+   "id": "g33",
+   "theme": "misc",
+   "text": "A heron nested on the roof of the old mill, and the Fen Courier asked readers to keep dogs away.",
+   "entities": [
+    "Fen Courier"
+   ]
+  },
+  {
+   "id": "g34",
+   "theme": "misc",
+   "text": "The library in Harrow Fen extended its opening hours for the winter. Readers asked for more large-print books.",
+   "entities": [
+    "Harrow Fen"
+   ]
+  }
+ ]
+}

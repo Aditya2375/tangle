@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangle - graph-based retrieval without a language model</title>
+<meta name="description" content="A rule-based GraphRAG-style pipeline: entity graph, Louvain communities and extractive reports, compared against plain BM25 on local, multi-hop and global questions. No LLM. Runs fully in the browser.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap head-row">
+    <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><div><h1>Tangle</h1><p class="tag">graph retrieval without a language model</p></div></div>
+    <nav>
+      <a href="#ask" data-tab="ask" class="tab on">Ask</a>
+      <a href="#leaderboard" data-tab="leaderboard" class="tab">Leaderboard</a>
+      <a href="#graph" data-tab="graph" class="tab">Graph</a>
+      <a href="#method" data-tab="method" class="tab">Method</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <section id="tab-ask" class="panel">
+    <p class="lede">Microsoft's GraphRAG builds an entity graph, finds communities and asks a language model to summarise them. <strong>Tangle</strong> keeps the structure and drops the model: plain rules build the graph, Louvain finds the communities, and each question picks passages by BM25, by walking the graph, or by community. Nothing here generates an answer. It scores which passages each method would hand to one. Pick a question to see the three selections side by side, or type your own.</p>
+    <div class="ask-bar">
+      <select id="set-select" aria-label="corpus"></select>
+      <select id="q-select" aria-label="question"></select>
+    </div>
+    <div class="ask-bar">
+      <input type="text" id="q-text" aria-label="your question" maxlength="200" placeholder="or type a question about this corpus">
+      <span class="klabel" id="route-chip"></span>
+    </div>
+    <div class="chips" id="q-meta"></div>
+    <div class="cols4" id="cols"></div>
+  </section>
+
+  <section id="tab-leaderboard" class="panel hidden">
+    <p class="lede">Score per question: evidence recall (share of gold passages in the six passages selected) for local and multi-hop questions, and theme coverage for global ones. The dev set was used to build and tune the engine. The noisy set is the same questions over a damaged copy of the same corpus. The held-out corpus and its questions were written after the code and constants were frozen and scored once. Everything is recomputed in your browser on load.</p>
+    <div id="boards"></div>
+    <h2>Questions where graph or community selection loses points</h2>
+    <div class="table-scroll"><table id="losses"><thead><tr><th>Question</th><th>Set</th><th>Class</th><th>Method</th><th>Score</th><th>BM25</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="tab-graph" class="panel hidden">
+    <p class="lede">The entity graph and communities the engine builds from the chosen corpus. Colour is community. Edge weight counts shared sentences (2) and shared passages (1). Purity is how often a community's passages share one hand-labelled theme.</p>
+    <div class="ask-bar"><select id="g-set" aria-label="corpus"></select><span class="klabel" id="g-stats"></span></div>
+    <div class="page-wrap"><div id="g-host"></div><div id="g-list"></div></div>
+  </section>
+
+  <section id="tab-method" class="panel hidden">
+    <dl class="method-dl">
+      <dt>No language model</dt><dd>GraphRAG uses a language model to extract entities, summarise communities and answer. Tangle uses none of those steps. Entities come from capitalised word runs, communities from Louvain, and a community report is the member list plus the passages assigned to it. The output is a list of passages, scored against gold. No answer text is generated and nothing here measures answer quality.</dd>
+      <dt>Entities</dt><dd>Runs of capitalised words, with "&amp;" allowed inside a run. A capitalised word at the start of a sentence is skipped when the corpus also uses it lower case or it is a stop word. A one-word mention is an alias when exactly one longer name starts or ends with it. Known errors: plural nouns at sentence start (Farmers, Parents) become entities, and "Hale" is ambiguous between a person and a firm.</dd>
+      <dt>Graph</dt><dd>Entities in one sentence get edge weight 2. Entities that only share a passage get weight 1.</dd>
+      <dt>Communities</dt><dd>Louvain modularity optimisation with a fixed node order, so the same corpus always gives the same communities.</dd>
+      <dt>Three selectors</dt><dd>BM25 over passages (k1 1.5, b 0.75). Graph-local: link entities named in the question, spread weight over two hops (halved per hop), boost entities reached from several seeds, and add the BM25 score (weight 2). Community-global: rank community reports by BM25, then take passages round-robin from the best communities. Auto picks community when the question names no known entity or has an overview cue word, and graph-local otherwise.</dd>
+      <dt>Tuning</dt><dd>The dev set was used while building. The BM25 weight in graph-local (0.5, 1, 2), a hub-damping term and a bridge-bonus term were tried on it. Hub damping and the bridge bonus lowered the dev score and were removed. The weight 2 was kept. The held-out set was not touched until the code was frozen.</dd>
+      <dt>Limits</dt><dd>Every corpus is short, invented and hand-written, so BM25 is strong. When a question names its entities, BM25 matches or beats the graph, and the router costs points on local and multi-hop questions. The measured gain is on global questions, and it is small. These are 22 and 19 questions, so a one-question change moves a class mean by several points.</dd>
+    </dl>
+    <p class="fine">Inspired by Microsoft GraphRAG (MIT). Tangle does not use its code or models.</p>
+  </section>
+</main>
+<footer><div class="wrap">MIT licensed. Inspired by <a href="https://github.com/microsoft/graphrag">GraphRAG</a>. All corpora are invented.</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

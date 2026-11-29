@@ -1,0 +1,218 @@
+{
+ "meta": {
+  "set": "dev",
+  "note": "development set: written before the engine, then used to debug it and to pick lambda and the extractor stop rules. Not an unbiased test; see heldout-questions.json"
+ },
+ "questions": [
+  {
+   "id": "l01",
+   "class": "local",
+   "q": "What did Wen Aldous release to Priya Raman?",
+   "gold_passages": [
+    "g05",
+    "g06"
+   ]
+  },
+  {
+   "id": "l02",
+   "class": "local",
+   "q": "Which firm repaired Saltgate Bridge?",
+   "gold_passages": [
+    "g10",
+    "g13",
+    "g16"
+   ]
+  },
+  {
+   "id": "l03",
+   "class": "local",
+   "q": "How many names were on the school petition?",
+   "gold_passages": [
+    "g18"
+   ]
+  },
+  {
+   "id": "l04",
+   "class": "local",
+   "q": "What did the Grain Board sponsor?",
+   "gold_passages": [
+    "g26"
+   ]
+  },
+  {
+   "id": "l05",
+   "class": "local",
+   "q": "What did Dov Castellan find at the Millrace Culvert?",
+   "gold_passages": [
+    "g04"
+   ]
+  },
+  {
+   "id": "l06",
+   "class": "local",
+   "q": "Why did Harrow Council delay the School Merger vote?",
+   "gold_passages": [
+    "g23"
+   ]
+  },
+  {
+   "id": "l07",
+   "class": "local",
+   "q": "What happened to the grain trucks when Saltgate Bridge closed?",
+   "gold_passages": [
+    "g14"
+   ]
+  },
+  {
+   "id": "l08",
+   "class": "local",
+   "q": "What did Lucan Hale donate to the Lantern Society?",
+   "gold_passages": [
+    "g29"
+   ]
+  },
+  {
+   "id": "m01",
+   "class": "multihop",
+   "q": "Which engineer who advised on the Millrace Culvert also cleared Saltgate Bridge?",
+   "gold_passages": [
+    "g04",
+    "g15"
+   ],
+   "bridge": "Dov Castellan"
+  },
+  {
+   "id": "m02",
+   "class": "multihop",
+   "q": "Who connects the Water Board dispute to the School Merger?",
+   "gold_passages": [
+    "g02",
+    "g19"
+   ],
+   "bridge": "Mara Venn"
+  },
+  {
+   "id": "m03",
+   "class": "multihop",
+   "q": "Which contractor who repaired the bridge also helped the Lantern Society?",
+   "gold_passages": [
+    "g10",
+    "g29"
+   ],
+   "bridge": "Lucan Hale"
+  },
+  {
+   "id": "m04",
+   "class": "multihop",
+   "q": "Which merchant whose warehouse flooded also offered classrooms?",
+   "gold_passages": [
+    "g03",
+    "g22"
+   ],
+   "bridge": "Tobias Okafor"
+  },
+  {
+   "id": "m05",
+   "class": "multihop",
+   "q": "Which journalist covered both the culvert records and the merger savings?",
+   "gold_passages": [
+    "g05",
+    "g20"
+   ],
+   "bridge": "Priya Raman"
+  },
+  {
+   "id": "m06",
+   "class": "multihop",
+   "q": "Which structure appears in both the repair work and the festival procession?",
+   "gold_passages": [
+    "g13",
+    "g25"
+   ],
+   "bridge": "Saltgate Bridge"
+  },
+  {
+   "id": "m07",
+   "class": "multihop",
+   "q": "Who thanked the firm that rebuilt the Eastwick footbridge?",
+   "gold_passages": [
+    "g10",
+    "g30"
+   ],
+   "bridge": "Odette Marsh"
+  },
+  {
+   "id": "m08",
+   "class": "multihop",
+   "q": "Which head teacher's school performed at the festival the Grain Board sponsored?",
+   "gold_passages": [
+    "g24",
+    "g26"
+   ],
+   "bridge": "Ines Calloway"
+  },
+  {
+   "id": "x01",
+   "class": "global",
+   "q": "What disputes has Harrow Council been drawn into?",
+   "gold_themes": [
+    "water",
+    "bridge",
+    "school"
+   ]
+  },
+  {
+   "id": "x02",
+   "class": "global",
+   "q": "Give an overview of everything Harrow Fen has been dealing with this year.",
+   "gold_themes": [
+    "water",
+    "bridge",
+    "school",
+    "festival"
+   ]
+  },
+  {
+   "id": "x03",
+   "class": "global",
+   "q": "What role has the Fen Courier played across these stories?",
+   "gold_themes": [
+    "water",
+    "bridge",
+    "school",
+    "festival"
+   ]
+  },
+  {
+   "id": "x04",
+   "class": "global",
+   "q": "Which issues came down to who pays?",
+   "gold_themes": [
+    "water",
+    "bridge",
+    "school"
+   ]
+  },
+  {
+   "id": "x05",
+   "class": "global",
+   "q": "How has Tobias Okafor been involved in the valley's affairs?",
+   "gold_themes": [
+    "water",
+    "bridge",
+    "school",
+    "festival"
+   ]
+  },
+  {
+   "id": "x06",
+   "class": "global",
+   "q": "What do the stories say about how well Harrow Council makes decisions?",
+   "gold_themes": [
+    "water",
+    "bridge",
+    "school"
+   ]
+  }
+ ]
+}

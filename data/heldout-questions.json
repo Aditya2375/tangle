@@ -1,0 +1,181 @@
+{
+ "meta": {
+  "set": "heldout",
+  "note": "written after the methods and constants in docs/core.js were frozen; scored once"
+ },
+ "questions": [
+  {
+   "id": "k01",
+   "class": "local",
+   "q": "Who surveyed Tern Island?",
+   "gold_passages": [
+    "h04"
+   ]
+  },
+  {
+   "id": "k02",
+   "class": "local",
+   "q": "What did Ibrahim Roos want from the Port Authority?",
+   "gold_passages": [
+    "h07",
+    "h09"
+   ]
+  },
+  {
+   "id": "k03",
+   "class": "local",
+   "q": "Why did the dredging cost more than the first bid?",
+   "gold_passages": [
+    "h06"
+   ]
+  },
+  {
+   "id": "k04",
+   "class": "local",
+   "q": "When did the Meridian dock?",
+   "gold_passages": [
+    "h17"
+   ]
+  },
+  {
+   "id": "k05",
+   "class": "local",
+   "q": "What did Petra Voss say about cruise buses?",
+   "gold_passages": [
+    "h15"
+   ]
+  },
+  {
+   "id": "k06",
+   "class": "local",
+   "q": "What did Kestrel Harbour offer Brightwater Fish Co?",
+   "gold_passages": [
+    "h22"
+   ]
+  },
+  {
+   "id": "k07",
+   "class": "local",
+   "q": "Who is Felipe Ortega?",
+   "gold_passages": [
+    "h02"
+   ]
+  },
+  {
+   "id": "k08",
+   "class": "local",
+   "q": "How many tourists did Hanne Lund count at Tern Island?",
+   "gold_passages": [
+    "h18"
+   ]
+  },
+  {
+   "id": "k09",
+   "class": "multihop",
+   "q": "Which pilot who warned about Tern Island also piloted the first cruise ship?",
+   "gold_passages": [
+    "h03",
+    "h17"
+   ],
+   "bridge": "Yusuf Demir"
+  },
+  {
+   "id": "k10",
+   "class": "multihop",
+   "q": "Who links the Tern Island survey to the cruise visitor cap?",
+   "gold_passages": [
+    "h04",
+    "h18"
+   ],
+   "bridge": "Hanne Lund"
+  },
+  {
+   "id": "k11",
+   "class": "multihop",
+   "q": "Which union leader who led the strike also had members staffing the cruise gangways?",
+   "gold_passages": [
+    "h07",
+    "h16"
+   ],
+   "bridge": "Ibrahim Roos"
+  },
+  {
+   "id": "k12",
+   "class": "multihop",
+   "q": "Who both approved the dredging contract and brokered the strike talks?",
+   "gold_passages": [
+    "h05",
+    "h08"
+   ],
+   "bridge": "Marit Solberg"
+  },
+  {
+   "id": "k13",
+   "class": "multihop",
+   "q": "Which fish company owner lost landings in the strike and later got a loading lane?",
+   "gold_passages": [
+    "h10",
+    "h20"
+   ],
+   "bridge": "Petra Voss"
+  },
+  {
+   "id": "k14",
+   "class": "multihop",
+   "q": "Which dredging contractor also supplied sand to the fish company?",
+   "gold_passages": [
+    "h02",
+    "h21"
+   ],
+   "bridge": "Felipe Ortega"
+  },
+  {
+   "id": "k15",
+   "class": "multihop",
+   "q": "Who ran Nilsen Line during the strike and proposed the cruise ferries?",
+   "gold_passages": [
+    "h08",
+    "h14"
+   ],
+   "bridge": "Astrid Nilsen"
+  },
+  {
+   "id": "k16",
+   "class": "global",
+   "q": "What were the main disputes at Calder Dock over the year?",
+   "gold_themes": [
+    "strike",
+    "dredging",
+    "cruise"
+   ]
+  },
+  {
+   "id": "k17",
+   "class": "global",
+   "q": "Give an overview of how the port's fishing business fared.",
+   "gold_themes": [
+    "fish",
+    "strike",
+    "cruise"
+   ]
+  },
+  {
+   "id": "k18",
+   "class": "global",
+   "q": "How did the Coastal Trust and the Port Authority interact?",
+   "gold_themes": [
+    "dredging",
+    "cruise"
+   ]
+  },
+  {
+   "id": "k19",
+   "class": "global",
+   "q": "Which events caused delays or extra costs?",
+   "gold_themes": [
+    "dredging",
+    "strike"
+   ]
+  }
+ ]
+}

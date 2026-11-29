@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "name": "The Calder Dock Papers",
+  "note": "held-out corpus, written after the methods were frozen"
+ },
+ "passages": [
+  {
+   "id": "h01",
+   "theme": "dredging",
+   "text": "The Port Authority ordered the Calder Dock channel dredged after the cargo ship Anneliese scraped the bottom. Marit Solberg, the harbour master, said the channel had silted up by two metres."
+  },
+  {
+   "id": "h02",
+   "theme": "dredging",
+   "text": "Ortega Cranes bid to run the dredging at Calder Dock. Its manager Felipe Ortega promised the work would finish before the herring season."
+  },
+  {
+   "id": "h03",
+   "theme": "dredging",
+   "text": "Yusuf Demir, a senior pilot, warned that dredging near Tern Island would disturb nesting birds. He asked the Port Authority for a survey."
+  },
+  {
+   "id": "h04",
+   "theme": "dredging",
+   "text": "The Tern Island survey was carried out by Hanne Lund of the Coastal Trust. She found the nests were on the far shore and cleared the plan."
+  },
+  {
+   "id": "h05",
+   "theme": "dredging",
+   "text": "Marit Solberg approved the Ortega Cranes contract after the Port Authority board met. The dredger arrived at Calder Dock on a Monday."
+  },
+  {
+   "id": "h06",
+   "theme": "dredging",
+   "text": "The dredging cost a third more than the first bid. Felipe Ortega blamed a rock shelf under Calder Dock that nobody had charted."
+  },
+  {
+   "id": "h07",
+   "theme": "strike",
+   "text": "Dock workers at Calder Dock voted to strike over night shift pay. Their union leader, Ibrahim Roos, gave the Port Authority a week to respond."
+  },
+  {
+   "id": "h08",
+   "theme": "strike",
+   "text": "Nilsen Line said a strike would force its ships to divert to Kestrel Harbour. Its director Astrid Nilsen asked Marit Solberg to broker talks."
+  },
+  {
+   "id": "h09",
+   "theme": "strike",
+   "text": "Ibrahim Roos met Marit Solberg at the Customs House. He said the workers wanted a night allowance and safer lighting."
+  },
+  {
+   "id": "h10",
+   "theme": "strike",
+   "text": "The strike began on a Thursday and Brightwater Fish Co lost a day of landings. Its owner Petra Voss said spoiled catch would be billed to the Port Authority."
+  },
+  {
+   "id": "h11",
+   "theme": "strike",
+   "text": "Yusuf Demir refused to cross the picket line and the pilots' boat stayed tied up. Nilsen Line held two ships at anchor."
+  },
+  {
+   "id": "h12",
+   "theme": "strike",
+   "text": "Astrid Nilsen and Ibrahim Roos agreed a night allowance in a late meeting. The strike ended after three days."
+  },
+  {
+   "id": "h13",
+   "theme": "cruise",
+   "text": "The Port Authority announced that cruise ships would call at Calder Dock from June. Hanne Lund asked how the Coastal Trust could protect Tern Island from visitors."
+  },
+  {
+   "id": "h14",
+   "theme": "cruise",
+   "text": "Astrid Nilsen proposed that Nilsen Line run shuttle ferries for cruise passengers. Marit Solberg said the berths were too short for two large ships."
+  },
+  {
+   "id": "h15",
+   "theme": "cruise",
+   "text": "Petra Voss complained that cruise buses would block the fish quay at dawn. Brightwater Fish Co asked for a separate loading lane."
+  },
+  {
+   "id": "h16",
+   "theme": "cruise",
+   "text": "The Customs House opened a passenger hall for the first cruise ship. Ibrahim Roos's members staffed the gangways at the new night allowance."
+  },
+  {
+   "id": "h17",
+   "theme": "cruise",
+   "text": "The first cruise ship, the Meridian, docked at Calder Dock on a clear morning. Yusuf Demir piloted her in past the freshly dredged channel."
+  },
+  {
+   "id": "h18",
+   "theme": "cruise",
+   "text": "Visitors reached Tern Island by boat, and Hanne Lund counted forty tourists at the shore. She asked the Port Authority to cap the numbers."
+  },
+  {
+   "id": "h19",
+   "theme": "fish",
+   "text": "Brightwater Fish Co landed record herring in the autumn. Petra Voss said the deeper channel let trawlers come in at low tide."
+  },
+  {
+   "id": "h20",
+   "theme": "fish",
+   "text": "The Port Authority granted Brightwater Fish Co a loading lane on the fish quay. Petra Voss thanked Marit Solberg at the opening."
+  },
+  {
+   "id": "h21",
+   "theme": "fish",
+   "text": "Felipe Ortega offered Brightwater Fish Co the spare dredged sand for a new ice plant foundation. Petra Voss accepted."
+  },
+  {
+   "id": "h22",
+   "theme": "fish",
+   "text": "Kestrel Harbour tried to lure Brightwater Fish Co with cheaper fees. Petra Voss stayed because of the loading lane."
+  },
+  {
+   "id": "h23",
+   "theme": "misc",
+   "text": "The harbour cafe changed its menu and added a fish soup. Regulars at Calder Dock said the bread was better."
+  },
+  {
+   "id": "h24",
+   "theme": "misc",
+   "text": "A seal was seen sleeping on the old slipway. The Coastal Trust asked people to stay back."
+  }
+ ]
+}
