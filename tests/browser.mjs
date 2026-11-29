@@ -87,6 +87,20 @@ try {
 
   await page.click('[data-tab="method"]');
   ok((await page.textContent("#tab-method")).includes("No language model"), "method tab states there is no language model");
+  // narrow screens: no element sticks out of the viewport, and a table wider than the screen scrolls inside its own box, never the page
+  for (const width of [390, 320]) {
+    const m = await browser.newPage({ viewport: { width, height: 800 } });
+    for (const tab of ["ask","leaderboard","graph","method"]) {
+      await m.goto(base + "#" + tab); await m.waitForSelector("#tab-" + tab + ":not(.hidden)", { timeout: 60000 });
+      const r = await m.evaluate((w) => {
+        const out = [...document.querySelectorAll("body *")].filter((e) => !e.closest("pre, .table-scroll, svg") && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > w + 0.5).map((e) => e.tagName + "." + e.className + " " + Math.round(e.getBoundingClientRect().right));
+        const tables = [...document.querySelectorAll("table")].filter((t) => t.offsetParent !== null && !t.closest(".table-scroll") && t.getBoundingClientRect().right > w + 0.5).length;
+        return { out: out.slice(0, 3), tables, doc: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      }, width);
+      ok(r.out.length === 0 && r.doc <= 0 && r.tables === 0, `no overflow at ${width}px on #${tab}: ${JSON.stringify(r)}`);
+    }
+    await m.close();
+  }
 } finally {
   await browser.close();
   server.close();

@@ -11,7 +11,7 @@ header { border-bottom: 1px solid var(--line); background: #fff; position: stick
 .brand { display: flex; align-items: center; gap: 10px; }
 h1 { font-size: 1.4rem; margin: 0; }
 .tag { margin: 0; font-size: .85rem; color: var(--muted); }
-nav { display: flex; gap: 4px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; max-width: 100%; }
 .tab { padding: 7px 14px; border-radius: 20px; color: var(--muted); text-decoration: none; font-size: .95rem; }
 .tab.on { background: var(--ink); color: #fff; }
 .panel { padding: 26px 0 44px; }
@@ -23,7 +23,7 @@ h3 { margin: 8px 0; font-size: 1rem; }
 
 .ask-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 20px; }
 select, input[type="text"] { padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: .85rem; }
-select { max-width: 560px; }
+select { max-width: 100%; min-width: 0; }
 input[type="text"] { flex: 1; min-width: 260px; }
 .klabel { font-size: .85rem; color: var(--muted); }
 
@@ -51,7 +51,7 @@ table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 th { font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 td.best { font-weight: 700; color: var(--sky-dk); }
-.table-scroll { overflow-x: auto; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: linear-gradient(to right, #fff 30%, rgba(255,255,255,0)) left center / 30px 100% no-repeat local, linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) right center / 30px 100% no-repeat local, radial-gradient(farthest-side at 0 50%, rgba(15,23,42,.28), rgba(15,23,42,0)) left center / 10px 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(15,23,42,.28), rgba(15,23,42,0)) right center / 10px 100% no-repeat scroll; }
 .fine { font-size: .82rem; color: var(--muted); }
 .method-dl dt { font-weight: 700; margin-top: 12px; }
 .method-dl dd { margin-left: 0; color: #334155; }
@@ -102,3 +102,11 @@ td.bad { color: #b91c1c; font-weight: 700; }
 .sw.c5 { background: #fb923c; }
 .sw.c6 { background: #94a3b8; }
 .sw.c7 { background: #2dd4bf; }
+
+@media (max-width: 520px) {
+  .tab { padding: 6px 10px; font-size: .88rem; }
+  table { font-size: .8rem; }
+  th, td { padding: 7px 5px; }
+  th { font-size: .66rem; letter-spacing: .02em; }
+  input[type="text"], .ask-bar input[type="text"] { min-width: 0; width: 100%; flex: 1 1 100%; }
+}
