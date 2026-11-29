@@ -96,9 +96,10 @@ function boards() {
     for (const k of ["local", "multihop", "global", "macro"]) best[k] = Math.max(...rows.map((x) => x.c[k]));
     out.push(h("h2", { text: `${DATA[set].title} (${DATA[set].questions.length} questions)` }),
       h("div", { class: "table-scroll" }, h("table", { id: `agg-${set}` },
-        h("thead", {}, h("tr", {}, ["Method", "local", "multi-hop", "global", "macro mean"].map((t) => h("th", { text: t })))),
+        h("thead", {}, h("tr", {}, ["Method", "local", "multi-hop", "global", "macro mean", "global precision"].map((t) => h("th", { text: t })))),
         h("tbody", {}, rows.map(({ m, c }) => h("tr", { "data-method": m }, h("td", { text: NAMES[m] }),
-          ["local", "multihop", "global", "macro"].map((k) => h("td", { class: c[k] >= best[k] - 1e-9 ? "best" : "", text: pct(c[k]) }))))))));
+          ["local", "multihop", "global", "macro"].map((k) => h("td", { class: c[k] >= best[k] - 1e-9 ? "best" : "", text: pct(c[k]) })), h("td", { text: pct(c.globalPrecision) })))))),
+      h("p", { class: "fine", text: "Global precision is the share of the six selected passages that belong to a gold theme. Coverage and precision trade off, so read both." }));
   }
   into("#boards", out);
   const tb = $("#losses tbody"); clear(tb);

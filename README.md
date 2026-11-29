@@ -53,6 +53,7 @@ Score per question: evidence recall (share of gold passages among the six select
 What this says, no more:
 
 - Selecting by community beats BM25 on global questions in all three corpora: by 5.6 points on dev, 6.9 on noisy and 12.5 on held-out. These are 6, 6 and 4 questions, so one question is 17 to 25 points of a class mean. Treat it as a direction, not an effect size.
+- The cost is precision. Share of selected passages that are on a gold theme, community vs BM25: dev 88.9% vs 80.6%, noisy 69.4% vs 83.3%, held-out 75.0% vs 83.3%. Community selection covers more themes but pulls in more off-theme passages on two of three corpora.
 - On local and multi-hop questions plain BM25 is as good as graph-local or better, and the auto router loses points because it sends some of these questions to the community selector. On these small corpora, where the questions name their entities, the graph adds nothing over BM25.
 - Graph-local also beats BM25 on global questions in the noisy corpus (80.6% against 75.0%), and ties it on the other two. One question again.
 - Extraction on the dev corpus: precision 95.7%, recall 99.1% against hand-annotated gold entities (111 correct, 5 spurious, 1 missed).
@@ -68,7 +69,7 @@ What this says, no more:
 
 ## Method in one screen
 
-See the Method tab on the site. Constants are in `CFG` at the top of `docs/core.js`.
+See the Method tab on the site. When a question names no known entity, graph-local seeds from the entities of the top two BM25 passages. Constants are in `CFG` at the top of `docs/core.js`.
 
 ## Process notes
 
