@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tangle - graph-based retrieval without a language model</title>
-<meta name="description" content="A rule-based GraphRAG-style pipeline: entity graph, Louvain communities and extractive reports, compared against plain BM25 on local, multi-hop and global questions. No LLM. Runs fully in the browser.">
+<title>Tangle - the graph never beat plain BM25</title>
+<meta name="description" content="A rule-based GraphRAG-style pipeline with the language model taken out: entity graph, Louvain communities, extractive reports, three passage selectors scored against gold on 63 questions across three corpora. Graph-local never beat BM25. Runs in the browser.">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div class="wrap head-row">
-    <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><div><h1>Tangle</h1><p class="tag">graph retrieval without a language model</p></div></div>
+    <a class="brand" href="#ask"><img src="icon.svg" alt="" width="30" height="30"><span class="brandname">Tangle</span><span class="tag">graph retrieval, no model</span></a>
     <nav>
       <a href="#ask" data-tab="ask" class="tab on">Ask</a>
-      <a href="#leaderboard" data-tab="leaderboard" class="tab">Leaderboard</a>
+      <a href="#leaderboard" data-tab="leaderboard" class="tab">Scores</a>
       <a href="#graph" data-tab="graph" class="tab">Graph</a>
       <a href="#method" data-tab="method" class="tab">Method</a>
     </nav>
@@ -22,8 +22,24 @@
 </header>
 <main class="wrap">
 
-  <section id="tab-ask" class="panel">
-    <p class="lede">Microsoft's GraphRAG builds an entity graph, finds communities and asks a language model to summarise them. <strong>Tangle</strong> keeps the structure and drops the model: plain rules build the graph, Louvain finds the communities, and each question picks passages by BM25, by walking the graph, or by community. Nothing here generates an answer. It scores which passages each method would hand to one. Pick a question to see the three selections side by side, or type your own.</p>
+  <section class="hero">
+    <p class="eyebrow">63 questions &middot; 3 corpora &middot; 4 methods &middot; 0 wins for the graph</p>
+    <h1>Walking the entity graph never beat plain BM25. <em>Not once.</em></h1>
+    <div class="hero-body">
+      <p class="hero-lede">Tangle is a GraphRAG-shaped retrieval pipeline with the language model taken out. Rules find entities, Louvain finds communities, and each question picks six passages by BM25, by walking the graph, or by community report. Every selection is scored against gold passages on a dev corpus, a damaged copy of it, and a held-out corpus written after the code was frozen. The graph loses or ties on every question class. The community pass wins exactly one thing.</p>
+      <dl class="stats">
+        <div class="stat"><dt>graph-local vs BM25, questions won</dt><dd class="fig">0<span class="of">/63</span></dd><p>ties on 42, loses the rest</p></div>
+        <div class="stat"><dt>macro mean, dev corpus</dt><dd class="fig">85.4<span class="of">%</span> <span class="vs">BM25</span></dd><p>81.3% graph-local, 46.3% community</p></div>
+        <div class="stat"><dt>global coverage, held-out</dt><dd class="fig up">100<span class="of">%</span> <span class="vs">community</span></dd><p>87.5% BM25, on 4 questions</p></div>
+        <div class="stat"><dt>local recall, held-out</dt><dd class="fig down">43.8<span class="of">%</span> <span class="vs">community</span></dd><p>100% BM25, on 12 questions</p></div>
+      </dl>
+    </div>
+    <p class="hero-note">Small, invented corpora with hand-written questions. A one-question change moves a class mean by several points, and BM25 is strong on short passages. That is the point: this is the measurement, losses included, not a pitch.</p>
+  </section>
+
+  <div class="tabs-wrap">
+<section id="tab-ask" class="panel">
+    <p class="lede">Pick a question. Three selectors each return six passages: plain <b>BM25</b>, <b>graph-local</b> (link the entities named in the question, spread weight two hops), and <b>community-global</b> (rank the community reports, take passages round-robin). Gold passages are outlined. Nothing here writes an answer, so what is scored is which passages a method would hand to one.</p>
     <div class="ask-bar">
       <select id="set-select" aria-label="corpus"></select>
       <select id="q-select" aria-label="question"></select>
@@ -35,21 +51,18 @@
     <div class="chips" id="q-meta"></div>
     <div class="cols4" id="cols"></div>
   </section>
-
-  <section id="tab-leaderboard" class="panel hidden">
-    <p class="lede">Score per question: evidence recall (share of gold passages in the six passages selected) for local and multi-hop questions, and theme coverage for global ones. The dev set was used to build and tune the engine. The noisy set is the same questions over a damaged copy of the same corpus. The held-out corpus and its questions were written after the code and constants were frozen and scored once. Everything is recomputed in your browser on load.</p>
+<section id="tab-leaderboard" class="panel hidden">
+    <p class="lede">Evidence recall (share of the gold passages inside the six selected) for local and multi-hop questions; theme coverage for global ones. The dev set was used while building, the noisy set is the same questions over a damaged copy of the corpus, and the held-out corpus was written and scored once after the code was frozen. All of it is recomputed in your browser on load, from the same code that draws the graph.</p>
     <div id="boards"></div>
     <h2>Questions where graph or community selection loses points</h2>
     <div class="table-scroll"><table id="losses"><thead><tr><th>Question</th><th>Set</th><th>Class</th><th>Method</th><th>Score</th><th>BM25</th></tr></thead><tbody></tbody></table></div>
   </section>
-
-  <section id="tab-graph" class="panel hidden">
-    <p class="lede">The entity graph and communities the engine builds from the chosen corpus. Colour is community. Edge weight counts shared sentences (2) and shared passages (1). Purity is how often a community's passages share one hand-labelled theme.</p>
+<section id="tab-graph" class="panel hidden">
+    <p class="lede">What the rules build from the chosen corpus: entities, edges weighted by shared sentences (2) and shared passages (1), and the Louvain communities over them. Colour is community. Theme purity is how often a community's passages share one hand-labelled theme.</p>
     <div class="ask-bar"><select id="g-set" aria-label="corpus"></select><span class="klabel" id="g-stats"></span></div>
     <div class="page-wrap"><div id="g-host"></div><div id="g-list"></div></div>
   </section>
-
-  <section id="tab-method" class="panel hidden">
+<section id="tab-method" class="panel hidden">
     <dl class="method-dl">
       <dt>No language model</dt><dd>GraphRAG uses a language model to extract entities, summarise communities and answer. Tangle uses none of those steps. Entities come from capitalised word runs, communities from Louvain, and a community report is the member list plus the passages assigned to it. The output is a list of passages, scored against gold. No answer text is generated and nothing here measures answer quality.</dd>
       <dt>Entities</dt><dd>Runs of capitalised words, with "&amp;" allowed inside a run. A capitalised word at the start of a sentence is skipped when the corpus also uses it lower case or it is a stop word. A one-word mention is an alias when exactly one longer name starts or ends with it. Known errors: plural nouns at sentence start (Farmers, Parents) become entities, and "Hale" is ambiguous between a person and a firm.</dd>
@@ -61,8 +74,9 @@
     </dl>
     <p class="fine">Inspired by Microsoft GraphRAG (MIT). Tangle does not use its code or models.</p>
   </section>
+  </div>
 </main>
-<footer><div class="wrap">MIT licensed. Inspired by <a href="https://github.com/microsoft/graphrag">GraphRAG</a>. All corpora are invented.</div></footer>
+<footer><div class="wrap">MIT licensed. Inspired by <a href="https://github.com/microsoft/graphrag">GraphRAG</a>. All corpora are invented. Numbers on this page come from the code in this repo, run in your browser.</div></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
